@@ -5,6 +5,6 @@
   "version": "1.0.0",
   "preview": "preview.png",
   "author": "Folia-CE",
-  "description": "Sora 星河背景（自 ck 社区版 sora 像素级移植）：GL_POINTS 星空，150 颗星点随时间漂移闪烁、约一成染主题强调色，白天白底黑夜黑底；可选纯色模式（只留底色）。裸 WebGL 零 vendor，暂停时画面冻结。纯渲染端，无权限。",
+  "description": "Sora 星河背景（自 Folia 社区版 sora 像素级移植）：GL_POINTS 星空，150 颗星点随时间漂移闪烁、约一成染主题强调色，白天白底黑夜黑底；可选纯色模式（只留底色）。裸 WebGL 零 vendor，暂停时画面冻结。纯渲染端，无权限。",
   "client": "client.mjs"
 }

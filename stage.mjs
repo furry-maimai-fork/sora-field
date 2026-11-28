@@ -1,6 +1,6 @@
 // public/mods/builtin/sora-field/stage.mjs
 // Sora 星河背景：GL_POINTS 星空，150 颗随时间漂移、闪烁的星点，配色跟随主题。
-// 逐字移植自 ck 社区版 src/components/visualizer/backgrounds/sora/SoraBackground.tsx：
+// 逐字移植自 Folia 社区版 src/components/visualizer/backgrounds/sora/SoraBackground.tsx：
 // 那边唯一的依赖是 twgl.js —— 而它只用了 getContext / createProgramInfo /
 // createBufferInfoFromArrays / setUniforms / drawBufferInfo 这一薄层，
 // 这里用等价的裸 WebGL 调用替换（GLSL 逐字不动），模组因此零 vendor。
@@ -131,7 +131,7 @@ const compile = (gl, type, source) => {
  * @param {import('../../../mods/folium').FoliumBackgroundContext} ctx
  */
 export const mountSora = (container, ctx) => {
-    /* 外层底色与 ck 的 entry 一致：白天白、夜里黑；blank=true 时只留这块底色。 */
+    /* 外层底色与 Folia 社区版的 entry 一致：白天白、夜里黑；blank=true 时只留这块底色。 */
     const host = document.createElement('div');
     host.style.cssText = 'position:absolute;inset:0;';
     container.appendChild(host);
@@ -152,7 +152,7 @@ export const mountSora = (container, ctx) => {
     let bgColor = [0, 0, 0];
     let timeSeconds = 0;
     let lastTimestamp = null;
-    /** 暂停时只画「脏了」的那一帧（输入或尺寸变了），与 ck 的 invalidate 一致。 */
+    /** 暂停时只画「脏了」的那一帧（输入或尺寸变了），与 Folia 社区版的 invalidate 一致。 */
     let dirty = true;
 
     const syncInputs = () => {
@@ -199,7 +199,7 @@ export const mountSora = (container, ctx) => {
 
     const setup = () => {
         syncInputs();
-        /* blank：纯底色，不挂 canvas（ck 的 entry 同样不渲染这个组件）。 */
+        /* blank：纯底色，不挂 canvas（社区版 的 entry 同样不渲染这个组件）。 */
         if (ctx.getSettings().blank === true) return;
         canvas = document.createElement('canvas');
         canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;will-change:transform;transform:translateZ(0);';
